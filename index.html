@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NdraDev — Build Your Digital Presence</title>
+<meta name="description" content="NdraDev — digital studio untuk Web Development, SEO, UI/UX Design, dan Digital Solutions. Harga transparan, konsultasi via WhatsApp." />
+<meta name="theme-color" content="#F5F3EF" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--ivory);color:var(--charcoal);
+  line-height:1.6;font-weight:400;
+  overflow-x:hidden;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ============ TOKENS ============ */
+:root{
+  --ivory:#F5F3EF;
+  --charcoal:#20201E;
+  --gold:#B89B75;
+  --beige:#DCD6CB;
+  --white:#FFFFFF;
+  --gray:#85837E;
+  --line:rgba(32,32,30,.09);
+  --line-strong:rgba(32,32,30,.16);
+  --shadow-sm:0 1px 2px rgba(32,32,30,.04);
+  --shadow-md:0 6px 24px rgba(32,32,30,.06);
+  --shadow-lg:0 18px 50px rgba(32,32,30,.10);
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:28px;
+  --max:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;letter-spacing:-.005em}
+h4{font-family:'Inter',sans-serif;font-size:.92rem;font-weight:600}
+p{color:var(--gray)}
+.lead{font-size:1rem;color:var(--gray);line-height:1.7;max-width:520px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:.85rem;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:block}
+
+/* ============ LAYOUT ============ */
+.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:22px}
+section{padding-block:clamp(56px,7vw,92px)}
+.section-head{max-width:600px;margin-bottom:clamp(32px,4vw,48px)}
+.section-head h2{color:var(--charcoal);margin-bottom:.7rem}
+.section-head p{font-size:.96rem}
+.divider{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.4rem;border-radius:999px;font-weight:500;font-size:.88rem;
+  transition:transform .3s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s;
+  white-space:nowrap;border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--charcoal);color:var(--white)}
+.btn-primary:hover{background:#2c2c29;box-shadow:var(--shadow-md)}
+.btn-gold{background:var(--gold);color:var(--white)}
+.btn-gold:hover{background:#a88b64;box-shadow:0 10px 22px rgba(184,155,117,.28)}
+.btn-outline{background:transparent;color:var(--charcoal);border-color:var(--line-strong)}
+.btn-outline:hover{border-color:var(--charcoal);background:rgba(32,32,30,.03)}
+.btn-sm{padding:.5rem .95rem;font-size:.78rem}
+.btn-block{width:100%}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* ============ NAV ============ */
+.skip{position:absolute;left:-9999px;top:0;background:var(--charcoal);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:0}
+
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,243,239,.85);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(245,243,239,.95)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem}
+.brand-mark{
+  width:30px;height:30px;border-radius:8px;background:var(--charcoal);color:var(--white);
+  display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;flex-shrink:0;
+}
+.brand-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600}
+.brand-dot{color:var(--gold)}
+
+.nav-links{display:flex;align-items:center;gap:.1rem}
+.nav-links a{
+  position:relative;padding:.5rem .7rem;font-size:.82rem;color:var(--gray);
+  border-radius:8px;transition:color .2s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:50%;bottom:.25rem;transform:translateX(-50%) scaleX(0);
+  width:14px;height:2px;border-radius:2px;background:var(--gold);transition:transform .3s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--charcoal)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:translateX(-50%) scaleX(1)}
+
+.nav-cta{display:flex;align-items:center;gap:.5rem}
+.nav-toggle{display:none;width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--white);place-items:center}
+.nav-toggle span{display:block;width:16px;height:1.5px;background:var(--charcoal);position:relative;transition:background .25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--charcoal);transition:transform .25s}
+.nav-toggle span::before{top:-4.5px}
+.nav-toggle span::after{top:4.5px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(4.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-4.5px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:66px 0 auto 0;z-index:99;
+  background:rgba(245,243,239,.98);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  transform:translateY(-10px);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .3s var(--ease),opacity .25s,visibility .25s;
+  max-height:calc(100dvh - 66px);overflow-y:auto;
+}
+.mobile-menu.open{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+.mobile-menu-inner{padding:.6rem 22px 1.4rem}
+.mobile-menu a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem .25rem;font-size:.95rem;color:var(--charcoal);border-bottom:1px solid var(--line);
+}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu a span{color:var(--gold);font-size:.72rem}
+.mobile-menu .btn{margin-top:1rem}
+
+/* ============ HERO ============ */
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(48px,6vw,88px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero-copy h1{margin-bottom:1rem}
+.hero-copy h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero-copy .lead{margin-bottom:1.7rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+
+.hero-panel{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(20px,2.5vw,30px);box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;
+}
+.hero-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.hero-panel-head span:first-child{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero-panel-head span:last-child{font-size:.72rem;color:var(--gray)}
+.hero-panel-list{display:flex;flex-direction:column;gap:.75rem}
+.hero-panel-item{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--charcoal)}
+.hero-panel-item .check{width:18px;height:18px;border-radius:50%;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.hero-panel-item .check svg{width:9px;height:9px;stroke:var(--gold);stroke-width:2.5;fill:none}
+.hero-panel-foot{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.hero-panel-foot small{font-size:.72rem;color:var(--gray)}
+.hero-panel-foot strong{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--charcoal);font-weight:600}
+
+/* ============ SERVICE CARDS ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:22px 20px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s;
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.service-icon{
+  width:38px;height:38px;border-radius:10px;background:var(--ivory);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.service-icon svg{width:18px;height:18px;stroke:var(--charcoal);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-card h3{color:var(--charcoal)}
+.service-card p{font-size:.82rem;line-height:1.55;color:var(--gray)}
+.service-features{display:flex;flex-wrap:wrap;gap:.3rem}
+.service-features li{
+  font-size:.68rem;color:var(--gray);background:var(--ivory);
+  padding:.22rem .55rem;border-radius:999px;border:1px solid var(--line);
+}
+.service-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+}
+.service-price{font-size:.72rem;color:var(--gray)}
+.service-price strong{display:block;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--charcoal);line-height:1.1}
+
+/* ============ PORTFOLIO ============ */
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.8rem}
+.filter-btn{
+  padding:.5rem .9rem;border-radius:999px;font-size:.78rem;font-weight:500;
+  border:1px solid var(--line);background:var(--white);color:var(--gray);
+  transition:all .25s var(--ease);
+}
+.filter-btn:hover{color:var(--charcoal);border-color:var(--line-strong)}
+.filter-btn.active{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.portfolio-item{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:22px 20px;transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  display:flex;flex-direction:column;gap:10px;min-height:200px;
+}
+.portfolio-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.portfolio-tags{display:flex;gap:.35rem;margin-bottom:6px}
+.portfolio-tag{
+  font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.25rem .55rem;border-radius:999px;background:var(--ivory);
+  border:1px solid var(--line);color:var(--gray);
+}
+.portfolio-tag.concept{color:var(--gold);border-color:rgba(184,155,117,.35);background:rgba(184,155,117,.08)}
+.portfolio-item h3{color:var(--charcoal);font-size:1rem;margin-top:auto}
+.portfolio-item p{font-size:.82rem;line-height:1.55}
+.portfolio-cat{
+  font-size:.68rem;color:var(--gold);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);
+}
+
+/* ============ PRICING ============ */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.price-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:24px 20px;display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);position:relative;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.price-card.featured{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.price-card.featured h3,.price-card.featured .price{color:var(--white)}
+.price-card.featured p,.price-card.featured li{color:rgba(255,255,255,.72)}
+.price-card.featured .price-features li::before{color:var(--gold)}
+.price-badge{
+  position:absolute;top:-10px;left:20px;background:var(--gold);color:var(--white);
+  font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.25rem .65rem;border-radius:999px;
+}
+.price-card h3{font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:600}
+.price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:var(--charcoal);line-height:1}
+.price small{font-size:.68rem;font-family:'Inter',sans-serif;font-weight:400;color:var(--gray)}
+.price-card.featured .price small{color:rgba(255,255,255,.6)}
+.price-features{display:flex;flex-direction:column;gap:.45rem;margin-top:.3rem;flex:1}
+.price-features li{font-size:.78rem;color:var(--gray);display:flex;gap:.45rem;align-items:flex-start;line-height:1.5}
+.price-features li::before{content:"✓";color:var(--gold);font-weight:700;font-size:.72rem;flex-shrink:0;margin-top:.12rem}
+
+/* ============ BUSINESS PRICING ============ */
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.biz-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.biz-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.biz-info h4{font-size:.88rem;color:var(--charcoal);margin-bottom:.1rem}
+.biz-info .biz-price{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);font-weight:600}
+.biz-card .btn{flex-shrink:0}
+
+/* ============ CALCULATOR ============ */
+.calc-layout{display:grid;grid-template-columns:1.3fr .85fr;gap:22px;align-items:start}
+.calc-form{display:flex;flex-direction:column;gap:14px}
+.calc-step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px;
+}
+.calc-step-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.calc-step-num{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.calc-step-head h3{font-size:.92rem;color:var(--charcoal);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.calc-step-head h3 small{font-size:.7rem;font-weight:400;color:var(--gray);font-family:'Inter',sans-serif}
+
+.calc-options-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}
+.calc-option{position:relative}
+.calc-option input{position:absolute;opacity:0;pointer-events:none}
+.calc-option label{
+  display:flex;flex-direction:column;gap:.15rem;
+  padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;
+  cursor:pointer;transition:all .2s var(--ease);background:var(--white);height:100%;
+}
+.calc-option label:hover{border-color:var(--line-strong);background:var(--ivory)}
+.calc-option .opt-name{font-size:.78rem;font-weight:500;color:var(--charcoal);line-height:1.3}
+.calc-option .opt-price{font-size:.7rem;color:var(--gray);font-weight:500}
+.calc-option input:checked + label{border-color:var(--charcoal);background:var(--charcoal)}
+.calc-option input:checked + label .opt-name{color:var(--white)}
+.calc-option input:checked + label .opt-price{color:var(--gold)}
+
+.calc-addons{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.calc-addon{
+  display:flex;align-items:center;gap:.65rem;
+  padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;
+  cursor:pointer;transition:all .2s var(--ease);background:var(--white);
+}
+.calc-addon:hover{border-color:var(--line-strong);background:var(--ivory)}
+.calc-addon input{width:15px;height:15px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.calc-addon-info{display:flex;flex-direction:column;gap:.05rem;flex:1;min-width:0}
+.calc-addon-name{font-size:.78rem;color:var(--charcoal);font-weight:500;line-height:1.3}
+.calc-addon-price{font-size:.72rem;color:var(--gold);font-weight:500}
+.calc-addon:has(input:checked){border-color:var(--gold);background:rgba(184,155,117,.08)}
+
+.calc-toggle{
+  display:flex;align-items:center;gap:.9rem;cursor:pointer;
+  padding:.85rem 1rem;border:1px solid var(--line);border-radius:10px;
+  transition:border-color .2s,background .2s;
+}
+.calc-toggle:hover{border-color:var(--line-strong);background:var(--ivory)}
+.calc-toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle-track{
+  width:40px;height:24px;border-radius:12px;background:var(--beige);
+  position:relative;transition:background .25s var(--ease);flex-shrink:0;
+}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:var(--white);transition:transform .25s var(--ease);
+}
+.calc-toggle input:checked + .toggle-track{background:var(--charcoal)}
+.calc-toggle input:checked + .toggle-track .toggle-thumb{transform:translateX(16px)}
+.toggle-label{font-size:.82rem;color:var(--charcoal);font-weight:500;line-height:1.3}
+.toggle-label small{display:block;font-size:.72rem;color:var(--gray);font-weight:400;margin-top:.15rem}
+
+.calc-summary{position:sticky;top:84px}
+.calc-summary-inner{
+  background:var(--charcoal);color:var(--white);border-radius:var(--r-xl);
+  padding:24px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.calc-summary-inner::before{
+  content:"";position:absolute;top:-50px;right:-50px;width:150px;height:150px;
+  border-radius:50%;background:radial-gradient(circle,rgba(184,155,117,.22),transparent 70%);
+  pointer-events:none;
+}
+.calc-summary-inner > *{position:relative}
+.calc-summary-inner h3{
+  font-size:.95rem;color:var(--white);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.calc-summary-inner h3::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.calc-lines{
+  display:flex;flex-direction:column;gap:.5rem;
+  padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.1);
+  max-height:220px;overflow-y:auto;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+.calc-lines::-webkit-scrollbar{width:4px}
+.calc-lines::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+.calc-line{display:flex;justify-content:space-between;gap:1rem;font-size:.78rem;line-height:1.4}
+.calc-line span:first-child{color:rgba(255,255,255,.72)}
+.calc-line span:last-child{color:var(--white);font-weight:500;white-space:nowrap}
+.calc-line.calc-line-maint span:last-child{color:var(--gold)}
+
+.calc-total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.15);
+}
+.calc-total span:first-child{
+  font-size:.68rem;color:rgba(255,255,255,.65);
+  text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+}
+.calc-total-value{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.calc-note{font-size:.68rem;color:rgba(255,255,255,.5);margin:.75rem 0 1rem;line-height:1.5}
+.calc-summary-inner .btn{margin-bottom:.5rem}
+.calc-summary-inner .btn:last-child{margin-bottom:0}
+.calc-summary-inner .btn-outline{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.2)}
+.calc-summary-inner .btn-outline:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);color:var(--white)}
+
+/* ============ MAINTENANCE ============ */
+.maint-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.maint-prices{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:6px;overflow:hidden;
+}
+.maint-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.7rem .9rem;border-radius:10px;transition:background .2s;
+}
+.maint-row:hover{background:var(--ivory)}
+.maint-row + .maint-row{border-top:1px solid var(--line)}
+.maint-row span:first-child{font-size:.85rem;color:var(--charcoal)}
+.maint-row span:last-child{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold);font-weight:600;white-space:nowrap}
+.maint-cols{display:grid;gap:14px}
+.maint-box{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.maint-box h3{font-size:.92rem;margin-bottom:.9rem;color:var(--charcoal)}
+.maint-box ul{display:flex;flex-direction:column;gap:.45rem}
+.maint-box li{font-size:.82rem;color:var(--gray);display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.maint-box li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.5rem}
+.maint-box.excluded li::before{background:var(--beige)}
+.maint-note{
+  margin-top:18px;padding:14px 18px;border-radius:var(--r-md);
+  background:rgba(184,155,117,.09);border:1px solid rgba(184,155,117,.25);
+  font-size:.82rem;color:var(--charcoal);line-height:1.55;
+}
+.maint-note strong{color:var(--charcoal)}
+
+/* ============ ADDITIONAL ============ */
+.add-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.add-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.add-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.add-card h4{font-size:.85rem;color:var(--charcoal)}
+.add-card .add-price{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold);font-weight:600;white-space:nowrap}
+.add-disclaimer{margin-top:16px;font-size:.76rem;color:var(--gray);text-align:center}
+
+/* ============ PROCESS ============ */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px 18px;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.step-num{
+  font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;
+  color:var(--beige);line-height:1;margin-bottom:.5rem;display:block;
+}
+.step h3{font-size:.88rem;margin-bottom:.3rem;color:var(--charcoal)}
+.step p{font-size:.78rem;line-height:1.55}
+.step::after{
+  content:"";position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);
+}
+.step:hover::after{transform:scaleX(1)}
+
+/* ============ LEGAL ============ */
+.legal-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.legal-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(20px,2.5vw,30px);
+}
+.legal-card h3{font-size:1.1rem;margin-bottom:.3rem;color:var(--charcoal)}
+.legal-card .legal-sub{font-size:.78rem;color:var(--gray);margin-bottom:1.3rem}
+.legal-block{margin-bottom:1.3rem}
+.legal-block:last-child{margin-bottom:0}
+.legal-block h4{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:.6rem;
+}
+.legal-block ul{display:flex;flex-direction:column;gap:.4rem}
+.legal-block li{font-size:.82rem;color:var(--gray);line-height:1.55;padding-left:.9rem;position:relative}
+.legal-block li::before{content:"";position:absolute;left:0;top:.6rem;width:4px;height:4px;border-radius:50%;background:var(--beige)}
+.legal-block p{font-size:.82rem;line-height:1.6}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:740px;margin-inline:auto;display:flex;flex-direction:column;gap:8px}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.faq-item.open{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.2rem;text-align:left;font-size:.9rem;font-weight:500;color:var(--charcoal);
+  font-family:'Inter',sans-serif;
+}
+.faq-q .chev{
+  width:18px;height:18px;flex-shrink:0;border-radius:50%;
+  border:1px solid var(--line-strong);display:grid;place-items:center;
+  transition:transform .3s var(--ease),background .25s,border-color .25s;
+}
+.faq-q .chev svg{width:8px;height:8px;stroke:var(--charcoal);stroke-width:2.5;fill:none;transition:stroke .25s}
+.faq-item.open .chev{transform:rotate(45deg);background:var(--charcoal);border-color:var(--charcoal)}
+.faq-item.open .chev svg{stroke:var(--white)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a-inner p{padding:0 1.2rem 1.1rem;font-size:.85rem;line-height:1.65}
+
+/* ============ CONTACT ============ */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.contact-panel{
+  background:var(--charcoal);color:var(--white);border-radius:var(--r-xl);
+  padding:clamp(26px,3.5vw,42px);position:relative;overflow:hidden;
+}
+.contact-panel::before{
+  content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;
+  border-radius:50%;background:radial-gradient(circle,rgba(184,155,117,.28),transparent 70%);
+}
+.contact-panel h2{color:var(--white);margin-bottom:.7rem;position:relative;font-size:1.6rem}
+.contact-panel p{color:rgba(255,255,255,.7);font-size:.9rem;margin-bottom:1.5rem;position:relative;max-width:380px}
+.contact-panel .btn{position:relative}
+.contact-items{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.contact-item{background:var(--white);padding:16px 18px;display:flex;flex-direction:column;gap:.15rem}
+.ci-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ci-value{font-size:.9rem;color:var(--charcoal);font-weight:500;word-break:break-word}
+.ci-note{font-size:.72rem;color:var(--gray);margin-top:.1rem}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--charcoal);color:rgba(255,255,255,.72);padding-block:clamp(40px,5vw,60px) 22px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer .brand-mark{background:var(--white);color:var(--charcoal)}
+.footer .brand-name{color:var(--white)}
+.footer-tagline{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);margin:.9rem 0 .4rem;font-weight:500}
+.footer-desc{font-size:.82rem;color:rgba(255,255,255,.55);max-width:300px;line-height:1.6}
+.footer h4{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;font-weight:600;font-family:'Inter',sans-serif}
+.footer-links{display:flex;flex-direction:column;gap:.55rem}
+.footer-links a{font-size:.82rem;color:rgba(255,255,255,.65);transition:color .2s;width:fit-content}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:20px;font-size:.74rem;color:rgba(255,255,255,.45)}
+
+/* ============ FLOATING WA ============ */
+.wa-float{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--charcoal);color:var(--white);
+  padding:.75rem 1rem;border-radius:999px;font-size:.82rem;font-weight:500;
+  box-shadow:0 10px 26px rgba(32,32,30,.28);
+  transition:transform .3s var(--ease),background .25s;
+}
+.wa-float:hover{transform:translateY(-2px);background:#2c2c29}
+.wa-float svg{width:16px;height:16px;fill:var(--white)}
+
+/* ============ ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .biz-grid{grid-template-columns:repeat(2,1fr)}
+  .add-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .maint-layout{grid-template-columns:1fr}
+  .calc-layout{grid-template-columns:1fr}
+  .calc-summary{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .nav-links a{padding:.45rem .55rem;font-size:.78rem}
+}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .nav-toggle{display:grid}
+  .nav-cta .btn{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .legal-layout{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .contact-panel{order:2}
+}
+@media (max-width:640px){
+  .container{padding-inline:16px}
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .biz-grid{grid-template-columns:1fr}
+  .add-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .biz-card{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .biz-card .btn{width:100%}
+  .add-card{flex-direction:column;align-items:flex-start;gap:.35rem}
+  .wa-float .wa-label{display:none}
+  .wa-float{padding:.8rem;border-radius:50%}
+  .nav-inner{height:60px}
+  .mobile-menu{inset:60px 0 auto 0}
+  html{scroll-padding-top:72px}
+  .step-num{font-size:1.6rem}
+  .calc-addons{grid-template-columns:1fr}
+  .calc-options-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .calc-step{padding:16px}
+  .calc-summary-inner{padding:20px}
+  .calc-total-value{font-size:1.3rem}
+  .contact-panel h2{font-size:1.4rem}
+}
+
+/* kotak pilihan tambahan */
+#calcAddons{display:block}
+.addon-group{border:1px solid var(--line-strong);border-radius:14px;padding:12px;margin-top:10px}
+.addon-group h4{margin-bottom:2px}
+.addon-group p{font-size:.72rem;margin-bottom:8px}
+.addon-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.addon-tiles .calc-addon{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:.1rem;padding:.55rem .35rem}
+.addon-tiles .calc-addon input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+.addon-tiles .calc-addon:has(input:checked){border-color:var(--charcoal);box-shadow:inset 0 0 0 1px var(--charcoal)}
+.addon-tiles .calc-addon:has(input:focus-visible){outline:2px solid var(--gold)}
+.addon-tiles small{font-size:.62rem;color:var(--gray);line-height:1.2}
+#domBox{margin-top:12px;font-size:.82rem}
+#domName{width:100%;margin:6px 0;padding:11px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:1rem}
+#domStatus{font-weight:600;color:var(--charcoal);word-break:break-all}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Lewati ke konten utama</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="NdraDev — beranda">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">Ndra<span class="brand-dot">Dev</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#maintenance">Maintenance</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" data-wa data-service="Konsultasi Umum" data-pkg="Belum ditentukan">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+        WhatsApp
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <a href="#home">Home <span>01</span></a>
+    <a href="#services">Services <span>02</span></a>
+    <a href="#pricing">Pricing <span>03</span></a>
+    <a href="#calculator">Calculator <span>04</span></a>
+    <a href="#maintenance">Maintenance <span>05</span></a>
+    <a href="#faq">FAQ <span>06</span></a>
+    <a href="#contact">Contact <span>07</span></a>
+    <a class="btn btn-primary btn-block" data-wa data-service="Konsultasi Umum" data-pkg="Belum ditentukan">Konsultasi via WhatsApp</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Digital Studio</span>
+      <h1 class="reveal" style="--i:1">Build Your <em>Digital</em> Presence.</h1>
+      <p class="lead reveal" style="--i:2">
+        Website profesional untuk bisnis Anda — company profile, landing page, toko online,
+        hingga optimasi SEO. Harga transparan, desain custom.
+      </p>
+      <div class="hero-actions reveal" style="--i:3">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a class="btn btn-outline" data-wa data-service="Konsultasi Gratis" data-pkg="Belum ditentukan">Get a Consultation</a>
+      </div>
+    </div>
+
+    <div class="hero-panel reveal" style="--i:2">
+      <div class="hero-panel-head">
+        <span>Yang Anda Dapat</span>
+        <span>NdraDev</span>
+      </div>
+      <div class="hero-panel-list">
+        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Desain custom, bukan template</div>
+        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Responsive di semua perangkat</div>
+        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>SEO-friendly structure</div>
+        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>WhatsApp integration</div>
+        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Garansi bug 30 hari</div>
+      </div>
+      <div class="hero-panel-foot">
+        <small>Mulai dari</small>
+        <strong>Rp100.000</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Layanan yang kami sediakan.</h2>
+      <p>Dari landing page sederhana hingga aplikasi web custom — semua dikerjakan dengan desain yang rapi dan harga transparan.</p>
+    </div>
+
+    <div class="services-grid" data-stagger>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h3>Website Development</h3>
+        <p>Website custom dengan struktur rapi, cepat, dan responsif.</p>
+        <ul class="service-features"><li>Custom design</li><li>Responsive</li><li>SEO basic</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Website Development" data-pkg="Professional">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Landing Page</h3>
+        <p>Halaman konversi untuk kampanye, produk, atau event.</p>
+        <ul class="service-features"><li>1 halaman</li><li>CTA WhatsApp</li><li>Mobile first</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Landing Page" data-pkg="Basic">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>Company Profile</h3>
+        <p>Website profil perusahaan untuk membangun kredibilitas.</p>
+        <ul class="service-features"><li>Tentang kami</li><li>Layanan</li><li>Kontak</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp350.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Company Profile" data-pkg="Professional">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg></div>
+        <h3>Hotel &amp; Villa</h3>
+        <p>Website penginapan dengan galeri dan booking WhatsApp.</p>
+        <ul class="service-features"><li>Galeri</li><li>Info kamar</li><li>Booking</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Hotel & Villa" data-pkg="Business">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+        <h3>Restaurant &amp; Cafe</h3>
+        <p>Menu digital, galeri suasana, dan lokasi.</p>
+        <ul class="service-features"><li>Menu digital</li><li>Galeri</li><li>Google Maps</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp450.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Restaurant & Cafe" data-pkg="Business">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Salon &amp; Beauty</h3>
+        <p>Website salon elegan dengan daftar layanan dan booking.</p>
+        <ul class="service-features"><li>Layanan</li><li>Harga</li><li>Booking</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Salon & Beauty" data-pkg="Basic">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
+        <h3>Online Store</h3>
+        <p>Toko online dengan katalog produk dan order WhatsApp.</p>
+        <ul class="service-features"><li>Katalog</li><li>Detail produk</li><li>Order WA</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Online Store" data-pkg="Business">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></div>
+        <h3>School Website</h3>
+        <p>Informasi akademik, berita, dan pendaftaran siswa.</p>
+        <ul class="service-features"><li>Profil</li><li>Berita</li><li>PPDB</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="School Website" data-pkg="Business">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Portfolio Website</h3>
+        <p>Portofolio untuk personal brand, freelancer, atau studio.</p>
+        <ul class="service-features"><li>Galeri karya</li><li>Profil</li><li>Kontak</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp250.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Portfolio Website" data-pkg="Basic">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Custom Web Application</h3>
+        <p>Aplikasi web dengan dashboard, database, dan API.</p>
+        <ul class="service-features"><li>Dashboard</li><li>Database</li><li>API</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp1.500.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="Custom Web Application" data-pkg="Enterprise">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>SEO Optimization</h3>
+        <p>Optimasi on-page, struktur, dan kecepatan website.</p>
+        <ul class="service-features"><li>On-page</li><li>Struktur</li><li>Speed</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="SEO Optimization" data-pkg="On-Page SEO">Konsultasi</a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3>UI/UX Design</h3>
+        <p>Desain antarmuka bersih, intuitif, dan konsisten.</p>
+        <ul class="service-features"><li>Wireframe</li><li>Prototype</li><li>Design system</li></ul>
+        <div class="service-foot">
+          <div class="service-price">Mulai <strong>Rp150.000</strong></div>
+          <a class="btn btn-primary btn-sm" data-wa data-service="UI/UX Design" data-pkg="Custom">Konsultasi</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Paket harga website.</h2>
+      <p>Harga awal — final menyesuaikan kompleksitas, jumlah halaman, dan fitur.</p>
+    </div>
+
+    <div class="maint-note" style="margin:0 0 24px">
+      <strong>Harga paket = jasa pembuatan saja.</strong><br>
+      Domain: alamat web (namausaha.com), bayar per tahun.<br>
+      Hosting: tempat file web disimpan, bayar per tahun.<br>
+      Isi konten ke web: biaya terpisah.<br><br>
+      <strong>Cara beli:</strong> chat WhatsApp → sepakati harga → DP 50% → dikerjakan → cek hasil → lunasi → serah terima.<br>
+      <strong>Belum cukup dana?</strong> Nabung sendiri dulu. Contoh paket Rp100.000: DP Rp50.000, nabung Rp10.000 per minggu selama 5 minggu.
+    </div>
+
+    <div class="pricing-grid" data-stagger>
+
+      <article class="price-card reveal">
+        <h3>Basic</h3>
+        <div class="price">Rp100.000<small>+</small></div>
+        <ul class="price-features">
+          <li>1 landing page (jasa saja)</li>
+          <li>Tombol WhatsApp</li>
+          <li>Tanpa admin panel</li>
+        </ul>
+        <a class="btn btn-outline btn-block" data-wa data-service="Paket Basic" data-pkg="Basic">Konsultasi</a>
+      </article>
+
+      <article class="price-card featured reveal">
+        <span class="price-badge">Populer</span>
+        <h3>Professional</h3>
+        <div class="price">Rp350.000<small>+</small></div>
+        <ul class="price-features">
+          <li>4–7 halaman</li>
+          <li>Custom UI/UX</li>
+          <li>Smooth animations</li>
+          <li>Gallery section</li>
+          <li>WhatsApp integration</li>
+          <li>Basic SEO</li>
+        </ul>
+        <a class="btn btn-gold btn-block" data-wa data-service="Paket Professional" data-pkg="Professional">Konsultasi</a>
+      </article>
+
+      <article class="price-card reveal">
+        <h3>Business</h3>
+        <div class="price">Rp750.000<small>+</small></div>
+        <ul class="price-features">
+          <li>8–12 halaman</li>
+          <li>Premium UI/UX</li>
+          <li>Product catalog</li>
+          <li>Booking form</li>
+          <li>SEO optimization</li>
+          <li>Performance optimization</li>
+        </ul>
+        <a class="btn btn-outline btn-block" data-wa data-service="Paket Business" data-pkg="Business">Konsultasi</a>
+      </article>
+
+      <article class="price-card reveal">
+        <h3>Enterprise</h3>
+        <div class="price">Rp1.500.000<small>+</small></div>
+        <ul class="price-features">
+          <li>Custom web app</li>
+          <li>Database integration</li>
+          <li>Admin dashboard</li>
+          <li>Authentication</li>
+          <li>API integration</li>
+          <li>Advanced features</li>
+        </ul>
+        <a class="btn btn-outline btn-block" data-wa data-service="Paket Enterprise" data-pkg="Enterprise">Konsultasi</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ BUSINESS PRICING ============ -->
+<section id="business-pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Business Pricing</span>
+      <h2>Harga per kategori bisnis.</h2>
+      <p>Pilih kategori yang sesuai. Semua harga awal, menyesuaikan kompleksitas.</p>
+    </div>
+
+    <div class="biz-grid" data-stagger>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Landing Page</h4><div class="biz-price">Rp100.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Landing Page" data-pkg="Basic">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Portfolio</h4><div class="biz-price">Rp250.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Portfolio" data-pkg="Basic">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Company Profile</h4><div class="biz-price">Rp350.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Company Profile" data-pkg="Professional">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Salon</h4><div class="biz-price">Rp100.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Salon" data-pkg="Basic">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Cafe</h4><div class="biz-price">Rp350.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Cafe" data-pkg="Professional">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Restaurant</h4><div class="biz-price">Rp450.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Restaurant" data-pkg="Business">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Hotel</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Hotel" data-pkg="Business">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Villa</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Villa" data-pkg="Business">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Online Store</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Online Store" data-pkg="Business">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>School Website</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="School Website" data-pkg="Business">Order</a></div>
+      <div class="biz-card reveal"><div class="biz-info"><h4>Custom Website</h4><div class="biz-price">Rp1.000.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Custom Website" data-pkg="Enterprise">Order</a></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kalkulator Harga</span>
+      <h2>Hitung estimasi harga Anda.</h2>
+      <p>Pilih jenis website, paket, dan layanan tambahan — total langsung terlihat. Langsung order via WhatsApp.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <div class="calc-form">
+
+        <div class="calc-step reveal">
+          <div class="calc-step-head">
+            <span class="calc-step-num">01</span>
+            <h3>Jenis Website</h3>
+          </div>
+          <div class="calc-options-grid" id="calcType" role="radiogroup" aria-label="Jenis website"></div>
+        </div>
+
+        <div class="calc-step reveal">
+          <div class="calc-step-head">
+            <span class="calc-step-num">02</span>
+            <h3>Paket</h3>
+          </div>
+          <div class="calc-options-grid" id="calcPkg" role="radiogroup" aria-label="Paket"></div>
+        </div>
+
+        <div class="calc-step reveal">
+          <div class="calc-step-head">
+            <span class="calc-step-num">03</span>
+            <h3>Layanan Tambahan <small>(opsional)</small></h3>
+          </div>
+          <div class="calc-addons" id="calcAddons"></div>
+          <div id="domBox" hidden>
+            <label for="domName"><strong>Mau nama web apa?</strong> (wajib sebelum order)</label>
+            <input id="domName" type="text" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: salonmelati">
+            <div id="domStatus" role="status"></div>
+          </div>
+        </div>
+
+        <div class="calc-step reveal">
+          <div class="calc-step-head">
+            <span class="calc-step-num">04</span>
+            <h3>Maintenance <small>(opsional)</small></h3>
+          </div>
+          <label class="calc-toggle">
+            <input type="checkbox" id="calcMaint" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">
+              Tambahkan maintenance bulanan
+              <small id="calcMaintInfo">— Rp25.000/bulan</small>
+            </span>
+          </label>
+        </div>
+
+      </div>
+
+      <aside class="calc-summary reveal">
+        <div class="calc-summary-inner">
+          <h3>Ringkasan Pesanan</h3>
+          <div class="calc-lines" id="calcLines"></div>
+          <div class="calc-total">
+            <span>Estimasi Total</span>
+            <span class="calc-total-value" id="calcTotal">Rp100.000</span>
+          </div>
+          <p class="calc-note">Harga dapat berubah sesuai kompleksitas proyek.</p>
+          <a class="btn btn-gold btn-block" id="calcOrder">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            Order via WhatsApp
+          </a>
+          <button class="btn btn-outline btn-block" id="calcReset" type="button">Reset Pilihan</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ MAINTENANCE ============ -->
+<section id="maintenance">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Maintenance</span>
+      <h2>Website maintenance.</h2>
+      <p>Opsional — untuk menjaga website tetap aman, cepat, dan up-to-date setelah serah terima.</p>
+    </div>
+
+    <div class="maint-layout">
+      <div class="maint-prices reveal">
+        <div class="maint-row"><span>Landing Page</span><span>Rp25.000 / bln</span></div>
+        <div class="maint-row"><span>Portfolio Website</span><span>Rp30.000 / bln</span></div>
+        <div class="maint-row"><span>Company Profile</span><span>Rp50.000 / bln</span></div>
+        <div class="maint-row"><span>Salon Website</span><span>Rp50.000 / bln</span></div>
+        <div class="maint-row"><span>Cafe Website</span><span>Rp50.000 / bln</span></div>
+        <div class="maint-row"><span>Restaurant Website</span><span>Rp75.000 / bln</span></div>
+        <div class="maint-row"><span>Hotel Website</span><span>Rp100.000 / bln</span></div>
+        <div class="maint-row"><span>Villa Website</span><span>Rp100.000 / bln</span></div>
+        <div class="maint-row"><span>Online Store</span><span>Rp150.000 / bln</span></div>
+        <div class="maint-row"><span>School Website</span><span>Rp150.000 / bln</span></div>
+        <div class="maint-row"><span>Custom Website</span><span>Rp200.000+ / bln</span></div>
+        <div class="maint-row"><span>Web Application</span><span>Rp250.000+ / bln</span></div>
+      </div>
+
+      <div class="maint-cols">
+        <div class="maint-box reveal">
+          <h3>Cakupan</h3>
+          <ul>
+            <li>Bug fixing ringan</li>
+            <li>Content update ringan</li>
+            <li>Performance check</li>
+            <li>Link checking</li>
+            <li>Security check dasar</li>
+            <li>Backup jika didukung hosting</li>
+            <li>Technical support</li>
+          </ul>
+        </div>
+        <div class="maint-box excluded reveal">
+          <h3>Tidak termasuk</h3>
+          <ul>
+            <li>Redesign keseluruhan</li>
+            <li>Penambahan fitur besar</li>
+            <li>Pengembangan sistem baru</li>
+            <li>Biaya domain dan hosting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="maint-note reveal">
+      <strong>Catatan:</strong> Maintenance bersifat opsional. Anda bisa mengelola website sendiri setelah serah terima.
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ ADDITIONAL ============ -->
+<section id="additional">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Additional Services</span>
+      <h2>Layanan tambahan.</h2>
+      <p>Butuh fitur di luar paket? Bisa dipesan terpisah.</p>
+    </div>
+
+    <div class="add-grid" data-stagger>
+      <div class="add-card reveal"><h4>Additional Page</h4><span class="add-price">Rp25.000+</span></div>
+      <div class="add-card reveal"><h4>Admin Dashboard</h4><span class="add-price">Rp250.000+</span></div>
+      <div class="add-card reveal"><h4>Database Integration</h4><span class="add-price">Rp150.000+</span></div>
+      <div class="add-card reveal"><h4>Booking System</h4><span class="add-price">Rp100.000+</span></div>
+      <div class="add-card reveal"><h4>Website Maintenance</h4><span class="add-price">Rp50.000 / bln</span></div>
+      <div class="add-card reveal"><h4>SEO Setup</h4><span class="add-price">Rp100.000+</span></div>
+      <div class="add-card reveal"><h4>On-Page SEO</h4><span class="add-price">Rp150.000+</span></div>
+      <div class="add-card reveal"><h4>Speed Optimization</h4><span class="add-price">Rp100.000+</span></div>
+      <div class="add-card reveal"><h4>Google Business Profile</h4><span class="add-price">Rp100.000+</span></div>
+    </div>
+
+    <p class="add-disclaimer">Semua harga awal — dapat berubah sesuai kompleksitas.</p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Order Process</span>
+      <h2>Alur pemesanan.</h2>
+      <p>Proses jelas dari konsultasi hingga serah terima.</p>
+    </div>
+
+    <div class="process-grid" data-stagger>
+      <div class="step reveal"><span class="step-num">01</span><h3>Consultation</h3><p>Konsultasi kebutuhan via WhatsApp.</p></div>
+      <div class="step reveal"><span class="step-num">02</span><h3>Project Brief</h3><p>Kami susun brief dari kebutuhan Anda.</p></div>
+      <div class="step reveal"><span class="step-num">03</span><h3>Quotation</h3><p>Penawaran harga transparan.</p></div>
+      <div class="step reveal"><span class="step-num">04</span><h3>DP 50%</h3><p>Pembayaran awal untuk mulai.</p></div>
+      <div class="step reveal"><span class="step-num">05</span><h3>Development</h3><p>Pengerjaan sesuai brief.</p></div>
+      <div class="step reveal"><span class="step-num">06</span><h3>Review</h3><p>Anda tinjau, revisi sesuai paket.</p></div>
+      <div class="step reveal"><span class="step-num">07</span><h3>Pelunasan</h3><p>Bayar sisa setelah disetujui.</p></div>
+      <div class="step reveal"><span class="step-num">08</span><h3>Handover</h3><p>Serah terima website + akses.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ TERMS & PRIVACY ============ -->
+<section id="terms">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Legal</span>
+      <h2>Ketentuan &amp; privasi.</h2>
+      <p>Mohon baca sebelum pemesanan.</p>
+    </div>
+
+    <div class="legal-layout">
+
+      <article class="legal-card reveal" id="terms-content">
+        <h3>Terms &amp; Conditions</h3>
+        <p class="legal-sub">Berlaku untuk semua layanan NdraDev.</p>
+
+        <div class="legal-block">
+          <h4>Order Terms</h4>
+          <ul>
+            <li>Pelanggan menjelaskan kebutuhan sebelum pengerjaan.</li>
+            <li>Harga disesuaikan kompleksitas.</li>
+            <li>DP 50% sebelum pengerjaan.</li>
+            <li>Pengerjaan mulai setelah DP diterima.</li>
+            <li>Pelunasan sebelum serah terima.</li>
+            <li>Pelanggan menyediakan materi proyek.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Revision Policy</h4>
+          <ul>
+            <li>Basic: 2× revisi</li>
+            <li>Professional: 4× revisi</li>
+            <li>Business: 6× revisi</li>
+            <li>Enterprise: sesuai kontrak</li>
+            <li>Revisi mengikuti brief awal.</li>
+            <li>Fitur tambahan dikenakan biaya.</li>
+            <li>Perubahan konsep total bukan revisi biasa.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Payment Policy</h4>
+          <ul>
+            <li>Pembayaran awal 50%.</li>
+            <li>Pelunasan setelah selesai.</li>
+            <li>Pembatalan dibahas berdasarkan progres.</li>
+            <li>Refund memperhitungkan pekerjaan yang sudah dilakukan.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Warranty Policy</h4>
+          <ul>
+            <li>Garansi bug 30 hari setelah serah terima.</li>
+            <li>Perubahan pihak lain tidak termasuk garansi.</li>
+            <li>Gangguan layanan pihak ketiga tidak termasuk garansi.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Hosting &amp; Domain</h4>
+          <ul>
+            <li>Domain dan hosting terpisah jika tidak dicantumkan di paket.</li>
+            <li>Perpanjangan ditanggung pelanggan.</li>
+            <li>Pelanggan dianjurkan punya akses akun sendiri.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Content &amp; Copyright</h4>
+          <ul>
+            <li>Pelanggan bertanggung jawab atas legalitas materi.</li>
+            <li>Website yang lunas diserahkan sesuai perjanjian.</li>
+            <li>Lisensi komponen pihak ketiga tetap berlaku.</li>
+            <li>Portfolio hanya ditampilkan dengan persetujuan.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Cancellation</h4>
+          <ul>
+            <li>Pembatalan disampaikan tertulis.</li>
+            <li>Perhitungan mempertimbangkan progres.</li>
+            <li>Refund pekerjaan yang belum dilakukan dibahas berdasarkan kesepakatan.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="legal-card reveal" id="privacy-content">
+        <h3>Privacy Policy</h3>
+        <p class="legal-sub">Bagaimana NdraDev mengelola data Anda.</p>
+
+        <div class="legal-block">
+          <h4>Informasi yang dikumpulkan</h4>
+          <p>Nama, nama bisnis, kontak WhatsApp, email, dan detail kebutuhan proyek yang Anda berikan secara sukarela.</p>
+        </div>
+
+        <div class="legal-block">
+          <h4>Tujuan penggunaan</h4>
+          <ul>
+            <li>Menjawab pertanyaan dan penawaran.</li>
+            <li>Menyusun brief dan mengerjakan proyek.</li>
+            <li>Menghubungi Anda terkait layanan.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Pengelolaan data</h4>
+          <p>Data disimpan terbatas untuk komunikasi proyek. Kami tidak menjual data Anda.</p>
+        </div>
+
+        <div class="legal-block">
+          <h4>Perlindungan informasi</h4>
+          <p>Kami menjaga keamanan dengan praktik wajar. Tidak ada metode transmisi atau penyimpanan yang sepenuhnya aman — kami tidak dapat menjamin keamanan absolut.</p>
+        </div>
+
+        <div class="legal-block">
+          <h4>Pembagian ke pihak ketiga</h4>
+          <p>Data dibagikan hanya sebatas perlu untuk operasional proyek (hosting, domain, tools yang Anda setujui).</p>
+        </div>
+
+        <div class="legal-block">
+          <h4>Hak pelanggan</h4>
+          <ul>
+            <li>Meminta informasi data yang disimpan.</li>
+            <li>Meminta koreksi atau penghapusan.</li>
+            <li>Menarik persetujuan komunikasi.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h4>Kontak privasi</h4>
+          <p>Pertanyaan privasi: hubungi via WhatsApp yang tertera di halaman ini.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">FAQ</span>
+      <h2>Pertanyaan umum.</h2>
+      <p style="margin-inline:auto">Belum terjawab? Chat via WhatsApp.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Berapa harga pembuatan website?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Jasa landing page mulai Rp100.000. Domain, hosting, dan isi konten terpisah. Harga final menyesuaikan kompleksitas, jumlah halaman, dan fitur. Gunakan kalkulator untuk estimasi cepat.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah domain dan hosting termasuk?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Tidak termasuk kecuali disebutkan di paket. Anda bisa menambahkannya di kalkulator. Disarankan punya akun sendiri agar mudah dikelola.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Berapa lama pengerjaan?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Basic 2–4 hari, Professional 5–10 hari, Business 10–20 hari, Enterprise sesuai kesepakatan. Tergantung kompleksitas dan kelengkapan materi.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah bisa custom desain?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Ya. Semua desain custom sesuai brand Anda — bukan template siap pakai.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah website responsive?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Ya, responsif untuk mobile, tablet, dan desktop.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah ada maintenance?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Ya, mulai Rp25.000/bulan. Opsional — bisa diaktifkan di kalkulator.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah bisa menambah fitur?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Fitur tambahan dikenakan biaya sesuai kompleksitas — cek bagian Additional Services atau centang di kalkulator.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Bagaimana sistem pembayaran?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>DP 50% sebelum pengerjaan, pelunasan 50% sebelum serah terima. Detail saat konsultasi.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Apakah ada garansi?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Garansi bug 30 hari setelah serah terima. Perubahan pihak lain dan gangguan layanan pihak ketiga tidak termasuk.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Bagaimana cara order?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Gunakan kalkulator untuk estimasi, lalu klik "Order via WhatsApp". Kami respons untuk konsultasi dan brief.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-panel reveal">
+        <span class="eyebrow" style="color:var(--gold)">Contact</span>
+        <h2>Siap membangun presence digital Anda?</h2>
+        <p>Ceritakan kebutuhan website Anda. Kami bantu rekomendasi paket dan estimasi harga.</p>
+        <a class="btn btn-gold" data-wa data-service="Konsultasi Umum" data-pkg="Belum ditentukan">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          Chat via WhatsApp
+        </a>
+      </div>
+
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <span class="ci-label">WhatsApp</span>
+          <span class="ci-value">+62 857-4184-1600</span>
+          <span class="ci-note">Respon tercepat</span>
+        </div>
+        <div class="contact-item">
+          <span class="ci-label">Jam Operasional</span>
+          <span class="ci-value">Senin – Sabtu, 09.00 – 20.00 WITA</span>
+          <span class="ci-note">Diluar jam akan dibalas secepatnya</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="brand" aria-label="NdraDev — beranda">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">Ndra<span class="brand-dot">Dev</span></span>
+        </a>
+        <p class="footer-tagline">Build Your Digital Presence.</p>
+        <p class="footer-desc">Web Development • SEO • Digital Solutions. Digital studio untuk bisnis Anda.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#calculator">Calculator</a>
+          <a href="#maintenance">Maintenance</a>
+          <a href="#terms">Terms &amp; Conditions</a>
+          <a href="#privacy-content">Privacy Policy</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <div class="footer-links">
+          <a href="#services">Website Development</a>
+          <a href="#services">SEO Optimization</a>
+          <a href="#services">UI/UX Design</a>
+          <a href="#services">Digital Solutions</a>
+          <a href="#services">Custom Website</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 NdraDev. All Rights Reserved.</span>
+      <span>Founder: I Komang Edi Mahendra</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WA ============ -->
+<a class="wa-float" data-wa data-service="Konsultasi Umum" data-pkg="Belum ditentukan" aria-label="Chat via WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  <span class="wa-label">Chat WhatsApp</span>
+</a>
+
+<script>
+/* ============ CONFIG ============ */
+const CONFIG = {
+  WA_NUMBER: '6285741841600',
+  WA_GREETING: 'Halo NdraDev, saya tertarik dengan layanan pembuatan website.',
+  WA_CLOSING: 'Mohon informasi lebih lanjut mengenai harga dan proses pengerjaan.'
+};
+
+function buildWaUrl(service, pkg) {
+  const msg =
+    `${CONFIG.WA_GREETING}\n\n` +
+    `Jenis layanan: ${service || '-'}\n` +
+    `Nama bisnis: \n` +
+    `Paket yang diminati: ${pkg || '-'}\n` +
+    `Detail kebutuhan: \n\n` +
+    CONFIG.WA_CLOSING;
+  return `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+document.querySelectorAll('[data-wa]').forEach(el => {
+  el.href = buildWaUrl(el.dataset.service, el.dataset.pkg);
+  el.target = '_blank';
+  el.rel = 'noopener noreferrer';
+});
+
+/* ============ NAV SCROLL ============ */
+const nav = document.getElementById('nav');
+function onScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ============ MOBILE MENU ============ */
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function closeMenu() {
+  navToggle.setAttribute('aria-expanded', 'false');
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+}
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') === 'true';
+  if (open) closeMenu();
+  else {
+    navToggle.setAttribute('aria-expanded', 'true');
+    mobileMenu.classList.add('open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+  }
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ============ ACTIVE NAV ============ */
+const navLinks = document.querySelectorAll('.nav-links a');
+const sectionIds = ['home','services','portfolio','pricing','calculator','maintenance','faq','contact'];
+const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+sectionEls.forEach(el => navObserver.observe(el));
+
+/* ============ REVEAL ============ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============ STAGGER ============ */
+document.querySelectorAll('[data-stagger]').forEach(group => {
+  [...group.children].forEach((child, i) => child.style.setProperty('--i', i));
+});
+
+/* ============ PORTFOLIO FILTER ============ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    portfolioItems.forEach(item => {
+      const show = filter === 'all' || item.dataset.category === filter;
+      item.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* ============ FAQ ============ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(other => {
+      if (other !== item) {
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      }
+    });
+    item.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+/* ============ SMOOTH SCROLL ============ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 74;
+    window.scrollTo({ top, behavior: 'smooth' });
+    history.replaceState(null, '', id);
+  });
+});
+
+/* ============ PRICE CALCULATOR ============ */
+const CALC = {
+  types: [
+    { id: 'landing',    name: 'Landing Page',      price: 100000,  maint: 25000 },
+    { id: 'portfolio',  name: 'Portfolio',         price: 250000,  maint: 30000 },
+    { id: 'company',    name: 'Company Profile',   price: 350000,  maint: 50000 },
+    { id: 'salon',      name: 'Salon',             price: 100000,  maint: 50000 },
+    { id: 'cafe',       name: 'Cafe',              price: 350000,  maint: 50000 },
+    { id: 'restaurant', name: 'Restaurant',        price: 450000,  maint: 75000 },
+    { id: 'hotel',      name: 'Hotel',             price: 750000,  maint: 100000 },
+    { id: 'villa',      name: 'Villa',             price: 750000,  maint: 100000 },
+    { id: 'store',      name: 'Online Store',      price: 750000,  maint: 150000 },
+    { id: 'school',     name: 'School Website',    price: 750000,  maint: 150000 },
+    { id: 'custom',     name: 'Custom Website',    price: 1000000, maint: 200000 }
+  ],
+  packages: [
+    { id: 'basic',      name: 'Basic',        extra: 0,       desc: '1–3 halaman' },
+    { id: 'pro',        name: 'Professional', extra: 200000,  desc: '4–7 halaman' },
+    { id: 'business',   name: 'Business',     extra: 500000,  desc: '8–12 halaman' },
+    { id: 'enterprise', name: 'Enterprise',   extra: 1200000, desc: 'Custom app' }
+  ],
+  addons: [
+    { id: 'dom-com', name: 'Domain .com - alamat web (1 tahun, perpanjang Rp321.000)', price: 300000 },
+    { id: 'dom-id', name: 'Domain .id - alamat web (1 tahun, perpanjang Rp250.000)', price: 220000 },
+    { id: 'dom-coid', name: 'Domain .co.id - alamat web (1 tahun, perpanjang Rp300.000)', price: 280000 },
+    { id: 'dom-myid', name: 'Domain .my.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-bizid', name: 'Domain .biz.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-webid', name: 'Domain .web.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-schid', name: 'Domain .sch.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-acid', name: 'Domain .ac.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-orid', name: 'Domain .or.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-ponpesid', name: 'Domain .ponpes.id - alamat web (1 tahun)', price: 55000 },
+    { id: 'dom-aiid', name: 'Domain .ai.id - alamat web (1 tahun)', price: 150000 },
+    { id: 'dom-net', name: 'Domain .net - alamat web (1 tahun)', price: 241000 },
+    { id: 'dom-org', name: 'Domain .org - alamat web (1 tahun)', price: 215000 },
+    { id: 'dom-xyz', name: 'Domain .xyz - alamat web (1 tahun, perpanjang Rp282.000)', price: 63000 },
+    { id: 'dom-online', name: 'Domain .online - alamat web (1 tahun)', price: 842000 },
+    { id: 'dom-site', name: 'Domain .site - alamat web (1 tahun)', price: 842000 },
+    { id: 'dom-store', name: 'Domain .store - alamat web (1 tahun)', price: 1198000 },
+    { id: 'hosting',      name: 'Hosting Shared (1 tahun) - tempat file',   price: 300000 },
+    { id: 'hostingcloud', name: 'Hosting Cloud (1 tahun) - tempat file',    price: 600000 },
+    { id: 'seo',          name: 'SEO Setup',                  price: 100000 },
+    { id: 'onpage',       name: 'On-Page SEO',                price: 150000 },
+    { id: 'speed',        name: 'Speed Optimization',         price: 100000 },
+    { id: 'gbp',          name: 'Google Business Profile',    price: 100000 },
+    { id: 'page',         name: 'Additional Page',            price: 25000  },
+    { id: 'admin',        name: 'Admin Dashboard',            price: 250000 },
+    { id: 'db',           name: 'Database Integration',       price: 150000 },
+    { id: 'booking',      name: 'Booking System',             price: 100000 }
+  ]
+};
+
+const calcState = { type: 'landing', pkg: 'basic', addons: new Set(), maint: false };
+
+function formatRp(n) {
+  return 'Rp' + Math.round(n).toLocaleString('id-ID');
+}
+
+function renderCalcOptions() {
+  const typeEl = document.getElementById('calcType');
+  const pkgEl = document.getElementById('calcPkg');
+  const addonEl = document.getElementById('calcAddons');
+
+  typeEl.innerHTML = CALC.types.map(t => `
+    <div class="calc-option">
+      <input type="radio" name="calcType" id="type-${t.id}" value="${t.id}" ${calcState.type === t.id ? 'checked' : ''}>
+      <label for="type-${t.id}">
+        <span class="opt-name">${t.name}</span>
+        <span class="opt-price">${formatRp(t.price)}+</span>
+      </label>
+    </div>
+  `).join('');
+
+  pkgEl.innerHTML = CALC.packages.map(p => `
+    <div class="calc-option">
+      <input type="radio" name="calcPkg" id="pkg-${p.id}" value="${p.id}" ${calcState.pkg === p.id ? 'checked' : ''}>
+      <label for="pkg-${p.id}">
+        <span class="opt-name">${p.name}</span>
+        <span class="opt-price">${p.extra > 0 ? '+ ' + formatRp(p.extra) : 'Termasuk'}</span>
+      </label>
+    </div>
+  `).join('');
+
+  const groups = [
+    ['Domain', 'Alamat web, per tahun. Pilih satu.', a => a.id.startsWith('dom-')],
+    ['Hosting', 'Tempat file web, per tahun. Pilih satu.', a => a.id.startsWith('hosting')],
+    ['Layanan lainnya', 'Boleh lebih dari satu.', a => !a.id.startsWith('dom-') && !a.id.startsWith('hosting')]
+  ];
+  addonEl.innerHTML = groups.map(([title, info, match]) => `
+    <div class="addon-group">
+      <h4>${title}</h4><p>${info}</p>
+      <div class="addon-tiles">${CALC.addons.filter(match).map(a => {
+        const renew = a.name.match(/perpanjang (Rp[\d.]+)/);
+        const label = a.id.startsWith('dom-') ? a.name.split(' ')[1]
+          : a.id.startsWith('hosting') ? a.name.split(' ')[1] : a.name;
+        return `<label class="calc-addon">
+          <input type="checkbox" value="${a.id}" ${calcState.addons.has(a.id) ? 'checked' : ''}>
+          <span class="calc-addon-name">${label}</span>
+          <span class="calc-addon-price">${formatRp(a.price)}</span>
+          ${renew ? `<small>lanjut ${renew[1]}</small>` : ''}
+        </label>`;
+      }).join('')}</div>
+    </div>`).join('');
+
+  typeEl.querySelectorAll('input').forEach(el => {
+    el.addEventListener('change', e => { calcState.type = e.target.value; updateCalcSummary(); });
+  });
+  pkgEl.querySelectorAll('input').forEach(el => {
+    el.addEventListener('change', e => { calcState.pkg = e.target.value; updateCalcSummary(); });
+  });
+  addonEl.querySelectorAll('input').forEach(el => {
+    el.addEventListener('change', e => {
+      const id = e.target.value;
+      const prefix = ['dom-', 'hosting'].find(x => id.startsWith(x));
+      if (e.target.checked && prefix) {
+        addonEl.querySelectorAll('input').forEach(o => {
+          if (o !== e.target && o.value.startsWith(prefix)) { o.checked = false; calcState.addons.delete(o.value); }
+        });
+      }
+      if (e.target.checked) calcState.addons.add(e.target.value);
+      else calcState.addons.delete(e.target.value);
+      updateCalcSummary();
+    });
+  });
+}
+
+let domTimer, domLast = '', domResult = '';
+
+// Nama domain lengkap dari pilihan + ketikan, '' kalau belum valid
+function fullDomain() {
+  const pick = [...calcState.addons].find(id => id.startsWith('dom-'));
+  document.getElementById('domBox').hidden = !pick;
+  if (!pick) return '';
+  const ext = CALC.addons.find(a => a.id === pick).name.split(' ')[1];
+  let name = document.getElementById('domName').value.trim().toLowerCase();
+  if (name.endsWith(ext)) name = name.slice(0, -ext.length);
+  return /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(name) ? name + ext : '';
+}
+
+function checkDomain() {
+  const domain = fullDomain();
+  const out = document.getElementById('domStatus');
+  if (domain === domLast && domain) { out.textContent = domResult; return; }
+  clearTimeout(domTimer);
+  domLast = domain;
+  if (!domain) {
+    out.textContent = document.getElementById('domName').value ? 'Pakai huruf, angka, atau tanda - (tanpa spasi).' : '';
+    return;
+  }
+  out.textContent = domResult = `Mengecek ${domain}...`;
+  domTimer = setTimeout(async () => {
+    let text;
+    try {
+      const r = await (await fetch(`https://dns.google/resolve?name=${domain}&type=NS`)).json();
+      text = r.Status === 3 ? `✅ ${domain} kemungkinan tersedia (dipastikan lagi sebelum dibeli).`
+        : r.Status === 0 ? `❌ ${domain} sudah dipakai. Coba nama lain.`
+        : `⚠️ ${domain} belum bisa dipastikan.`;
+    } catch {
+      text = '⚠️ Gagal mengecek. Periksa internet, nanti kami cekkan lewat WhatsApp.';
+    }
+    if (domain === domLast) out.textContent = domResult = text;
+  }, 600);
+}
+
+function updateCalcSummary() {
+  const type = CALC.types.find(t => t.id === calcState.type) || CALC.types[0];
+  const pkg = CALC.packages.find(p => p.id === calcState.pkg) || CALC.packages[0];
+  const addons = CALC.addons.filter(a => calcState.addons.has(a.id));
+
+  const maintInfo = document.getElementById('calcMaintInfo');
+  if (maintInfo) maintInfo.textContent = `— ${formatRp(type.maint)}/bulan`;
+
+  const lines = [];
+  lines.push({ name: type.name, price: type.price });
+  if (pkg.extra > 0) lines.push({ name: `Paket ${pkg.name}`, price: pkg.extra });
+  addons.forEach(a => lines.push({ name: a.name, price: a.price }));
+
+  const upfront = lines.reduce((sum, l) => sum + l.price, 0);
+
+  const linesEl = document.getElementById('calcLines');
+  let html = lines.map(l => `
+    <div class="calc-line">
+      <span>${l.name}</span>
+      <span>${formatRp(l.price)}</span>
+    </div>
+  `).join('');
+
+  if (calcState.maint) {
+    html += `
+      <div class="calc-line calc-line-maint">
+        <span>Maintenance bulanan</span>
+        <span>${formatRp(type.maint)}/bln</span>
+      </div>
+    `;
+  }
+  linesEl.innerHTML = html;
+
+  document.getElementById('calcTotal').textContent = formatRp(upfront);
+
+  const details = [];
+  details.push(`Paket: ${pkg.name}`);
+  details.push(`Jenis website: ${type.name}`);
+  if (addons.length) details.push(`Layanan tambahan: ${addons.map(a => a.name).join(', ')}`);
+  if (calcState.maint) details.push(`Maintenance: Ya (${formatRp(type.maint)}/bulan)`);
+  checkDomain();
+  if (fullDomain()) details.push(`Nama domain: ${fullDomain()}`);
+  details.push(`Estimasi total: ${formatRp(upfront)}${calcState.maint ? ' + ' + formatRp(type.maint) + '/bulan' : ''}`);
+
+  const msg =
+    `${CONFIG.WA_GREETING}\n\n` +
+    `Jenis layanan: ${type.name}\n` +
+    `Nama bisnis: \n` +
+    `Paket yang diminati: ${pkg.name}\n` +
+    `Detail kebutuhan: \n${details.map(d => '- ' + d).join('\n')}\n\n` +
+    CONFIG.WA_CLOSING;
+
+  const orderBtn = document.getElementById('calcOrder');
+  orderBtn.href = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  orderBtn.target = '_blank';
+  orderBtn.rel = 'noopener noreferrer';
+}
+
+document.getElementById('calcMaint').addEventListener('change', e => {
+  calcState.maint = e.target.checked;
+  updateCalcSummary();
+});
+
+document.getElementById('domName').addEventListener('input', updateCalcSummary);
+document.getElementById('calcOrder').addEventListener('click', e => {
+  const input = document.getElementById('domName');
+  if (!document.getElementById('domBox').hidden && !fullDomain()) {
+    e.preventDefault();
+    document.getElementById('domStatus').textContent = 'Isi nama domain dulu ya.';
+    input.focus();
+    input.scrollIntoView({ block: 'center' });
+  }
+});
+
+document.getElementById('calcReset').addEventListener('click', () => {
+  document.getElementById('domName').value = '';
+  calcState.type = 'landing';
+  calcState.pkg = 'basic';
+  calcState.addons = new Set();
+  calcState.maint = false;
+  document.getElementById('calcMaint').checked = false;
+  renderCalcOptions();
+  updateCalcSummary();
+});
+
+renderCalcOptions();
+updateCalcSummary();
+</script>
+
+</body>
+</html>
