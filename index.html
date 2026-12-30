@@ -593,6 +593,23 @@ section{padding-block:clamp(56px,7vw,92px)}
 #domBox{margin-top:12px;font-size:.82rem}
 #domName{width:100%;margin:6px 0;padding:11px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:1rem}
 #domStatus{font-weight:600;color:var(--charcoal);word-break:break-all}
+  .hero-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  @media (max-width:900px){.pricing-grid{grid-template-columns:1fr}}
+  .plan{background:#fff;color:#1d1c1a;border-radius:28px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .plan-top{border-radius:22px;padding:22px 18px 18px;background:#ececec}
+  .plan h3{display:flex;align-items:center;gap:6px;font-size:17px;margin:0 0 18px}
+  .plan-old{font-size:14px;opacity:.75}.plan-old span{margin-left:6px;font-weight:700}
+  .plan-price{font-size:36px;font-weight:700;line-height:1.2}
+  .plan-top p{font-size:14px;margin:6px 0 20px;color:inherit}
+  .plan-btn{display:block;text-align:center;padding:14px;border-radius:99px;background:#161519;color:#fff;font-weight:600;cursor:pointer}
+  .plan ul{list-style:none;margin:0;padding:18px 14px;display:grid;gap:13px;font-size:14px}
+  .plan li{position:relative;padding-left:28px}
+  .plan li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat}
+  .plan-b .plan-top{color:#fff;background:radial-gradient(circle at 85% 0,#55555f,transparent 55%),#111114}
+  .plan-b .plan-btn{background:#fff;color:#111}
+  .plan-c{box-shadow:0 0 30px rgba(226,176,60,.55)}
+  .plan-c .plan-top{background:radial-gradient(circle at 75% 0,#ffd45a,transparent 55%),radial-gradient(circle at 100% 100%,#d99a1e,transparent 50%),#fdf0c4}
 </style>
 </head>
 <body>
@@ -659,24 +676,6 @@ section{padding-block:clamp(56px,7vw,92px)}
         <a class="btn btn-outline" data-wa data-service="Konsultasi Gratis" data-pkg="Belum ditentukan">Get a Consultation</a>
       </div>
     </div>
-
-    <div class="hero-panel reveal" style="--i:2">
-      <div class="hero-panel-head">
-        <span>Yang Anda Dapat</span>
-        <span>NdraDev</span>
-      </div>
-      <div class="hero-panel-list">
-        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Desain custom, bukan template</div>
-        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Responsive di semua perangkat</div>
-        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>SEO-friendly structure</div>
-        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>WhatsApp integration</div>
-        <div class="hero-panel-item"><span class="check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span>Garansi bug 30 hari</div>
-      </div>
-      <div class="hero-panel-foot">
-        <small>Mulai dari</small>
-        <strong>Rp100.000</strong>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -684,151 +683,11 @@ section{padding-block:clamp(56px,7vw,92px)}
 
 <!-- ============ SERVICES ============ -->
 <section id="services">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Services</span>
-      <h2>Layanan yang kami sediakan.</h2>
-      <p>Dari landing page sederhana hingga aplikasi web custom — semua dikerjakan dengan desain yang rapi dan harga transparan.</p>
-    </div>
-
-    <div class="services-grid" data-stagger>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
-        <h3>Website Development</h3>
-        <p>Website custom dengan struktur rapi, cepat, dan responsif.</p>
-        <ul class="service-features"><li>Custom design</li><li>Responsive</li><li>SEO basic</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Website Development" data-pkg="Professional">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <h3>Landing Page</h3>
-        <p>Halaman konversi untuk kampanye, produk, atau event.</p>
-        <ul class="service-features"><li>1 halaman</li><li>CTA WhatsApp</li><li>Mobile first</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Landing Page" data-pkg="Basic">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
-        <h3>Company Profile</h3>
-        <p>Website profil perusahaan untuk membangun kredibilitas.</p>
-        <ul class="service-features"><li>Tentang kami</li><li>Layanan</li><li>Kontak</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp350.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Company Profile" data-pkg="Professional">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg></div>
-        <h3>Hotel &amp; Villa</h3>
-        <p>Website penginapan dengan galeri dan booking WhatsApp.</p>
-        <ul class="service-features"><li>Galeri</li><li>Info kamar</li><li>Booking</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Hotel & Villa" data-pkg="Business">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
-        <h3>Restaurant &amp; Cafe</h3>
-        <p>Menu digital, galeri suasana, dan lokasi.</p>
-        <ul class="service-features"><li>Menu digital</li><li>Galeri</li><li>Google Maps</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp450.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Restaurant & Cafe" data-pkg="Business">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Salon &amp; Beauty</h3>
-        <p>Website salon elegan dengan daftar layanan dan booking.</p>
-        <ul class="service-features"><li>Layanan</li><li>Harga</li><li>Booking</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Salon & Beauty" data-pkg="Basic">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
-        <h3>Online Store</h3>
-        <p>Toko online dengan katalog produk dan order WhatsApp.</p>
-        <ul class="service-features"><li>Katalog</li><li>Detail produk</li><li>Order WA</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Online Store" data-pkg="Business">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></div>
-        <h3>School Website</h3>
-        <p>Informasi akademik, berita, dan pendaftaran siswa.</p>
-        <ul class="service-features"><li>Profil</li><li>Berita</li><li>PPDB</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp750.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="School Website" data-pkg="Business">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <h3>Portfolio Website</h3>
-        <p>Portofolio untuk personal brand, freelancer, atau studio.</p>
-        <ul class="service-features"><li>Galeri karya</li><li>Profil</li><li>Kontak</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp250.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Portfolio Website" data-pkg="Basic">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-        <h3>Custom Web Application</h3>
-        <p>Aplikasi web dengan dashboard, database, dan API.</p>
-        <ul class="service-features"><li>Dashboard</li><li>Database</li><li>API</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp1.500.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="Custom Web Application" data-pkg="Enterprise">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-        <h3>SEO Optimization</h3>
-        <p>Optimasi on-page, struktur, dan kecepatan website.</p>
-        <ul class="service-features"><li>On-page</li><li>Struktur</li><li>Speed</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp100.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="SEO Optimization" data-pkg="On-Page SEO">Konsultasi</a>
-        </div>
-      </article>
-
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-        <h3>UI/UX Design</h3>
-        <p>Desain antarmuka bersih, intuitif, dan konsisten.</p>
-        <ul class="service-features"><li>Wireframe</li><li>Prototype</li><li>Design system</li></ul>
-        <div class="service-foot">
-          <div class="service-price">Mulai <strong>Rp150.000</strong></div>
-          <a class="btn btn-primary btn-sm" data-wa data-service="UI/UX Design" data-pkg="Custom">Konsultasi</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
+  <div class="container"><div class="section-head reveal">
+    <span class="eyebrow">Layanan</span><h2>Kami buat website usaha.</h2>
+    <p>Landing page = website satu halaman untuk memperkenalkan usaha Anda, lengkap dengan tombol WhatsApp. Butuh sampai 10 halaman dengan admin panel? Pilih Super Premium. Butuh yang lain? Tanyakan lewat WhatsApp.</p>
+  </div></div>
 </section>
-
 <hr class="divider" />
 
 <!-- ============ PRICING ============ -->
@@ -837,106 +696,30 @@ section{padding-block:clamp(56px,7vw,92px)}
     <div class="section-head reveal">
       <span class="eyebrow">Pricing</span>
       <h2>Paket harga website.</h2>
-      <p>Harga awal — final menyesuaikan kompleksitas, jumlah halaman, dan fitur.</p>
+      <p>Tiga pilihan. Hemat: Basic. Desain sesuai keinginan: Khusus. Lengkap dengan admin panel: Super Premium.</p>
     </div>
 
     <div class="maint-note" style="margin:0 0 24px">
-      <strong>Harga paket = jasa pembuatan saja.</strong><br>
+      <strong>Basic dan Khusus = jasa pembuatan saja.</strong> Super Premium sudah termasuk domain + hosting.<br>
       Domain: alamat web (namausaha.com), bayar per tahun.<br>
       Hosting: tempat file web disimpan, bayar per tahun.<br>
       Isi konten ke web: biaya terpisah.<br><br>
       <strong>Cara beli:</strong> chat WhatsApp → sepakati harga → DP 50% → dikerjakan → cek hasil → lunasi → serah terima.<br>
-      <strong>Belum cukup dana?</strong> Nabung sendiri dulu. Contoh paket Rp100.000: DP Rp50.000, nabung Rp10.000 per minggu selama 5 minggu.
+      <strong>Belum cukup dana?</strong> Nabung sendiri dulu. Contoh paket Rp250.000: DP Rp125.000, nabung Rp25.000 per minggu selama 5 minggu.
     </div>
 
     <div class="pricing-grid" data-stagger>
-
-      <article class="price-card reveal">
-        <h3>Basic</h3>
-        <div class="price">Rp100.000<small>+</small></div>
-        <ul class="price-features">
-          <li>1 landing page (jasa saja)</li>
-          <li>Tombol WhatsApp</li>
-          <li>Tanpa admin panel</li>
-        </ul>
-        <a class="btn btn-outline btn-block" data-wa data-service="Paket Basic" data-pkg="Basic">Konsultasi</a>
-      </article>
-
-      <article class="price-card featured reveal">
-        <span class="price-badge">Populer</span>
-        <h3>Professional</h3>
-        <div class="price">Rp350.000<small>+</small></div>
-        <ul class="price-features">
-          <li>4–7 halaman</li>
-          <li>Custom UI/UX</li>
-          <li>Smooth animations</li>
-          <li>Gallery section</li>
-          <li>WhatsApp integration</li>
-          <li>Basic SEO</li>
-        </ul>
-        <a class="btn btn-gold btn-block" data-wa data-service="Paket Professional" data-pkg="Professional">Konsultasi</a>
-      </article>
-
-      <article class="price-card reveal">
-        <h3>Business</h3>
-        <div class="price">Rp750.000<small>+</small></div>
-        <ul class="price-features">
-          <li>8–12 halaman</li>
-          <li>Premium UI/UX</li>
-          <li>Product catalog</li>
-          <li>Booking form</li>
-          <li>SEO optimization</li>
-          <li>Performance optimization</li>
-        </ul>
-        <a class="btn btn-outline btn-block" data-wa data-service="Paket Business" data-pkg="Business">Konsultasi</a>
-      </article>
-
-      <article class="price-card reveal">
-        <h3>Enterprise</h3>
-        <div class="price">Rp1.500.000<small>+</small></div>
-        <ul class="price-features">
-          <li>Custom web app</li>
-          <li>Database integration</li>
-          <li>Admin dashboard</li>
-          <li>Authentication</li>
-          <li>API integration</li>
-          <li>Advanced features</li>
-        </ul>
-        <a class="btn btn-outline btn-block" data-wa data-service="Paket Enterprise" data-pkg="Enterprise">Konsultasi</a>
-      </article>
-
-    </div>
+<article class="plan plan-a reveal"><div class="plan-top"><h3>Paket A · Basic</h3><div class="plan-old"><s>Rp400.000</s> <span>Hemat Rp150.000</span></div><div class="plan-price">Rp250.000</div><p>Untuk usaha yang baru mulai online.</p><a class="plan-btn" data-wa data-service="Paket A" data-pkg="Basic">Pilih Paket A</a></div><ul><li>Landing page (1 halaman)</li><li>Desain dari template pilihan</li><li>Tampilan rapi di HP dan laptop</li><li>Tombol WhatsApp</li><li>Info kontak dan jam buka</li><li>Link media sosial</li><li>Garansi bug 30 hari</li><li>1× revisi</li></ul></article>
+<article class="plan plan-b reveal"><div class="plan-top"><h3>Paket B · Khusus</h3><div class="plan-old"><s>Rp850.000</s> <span>Hemat Rp300.000</span></div><div class="plan-price">Rp550.000<small>+</small></div><p>Desain sesuai keinginan usaha Anda.</p><a class="plan-btn" data-wa data-service="Paket B" data-pkg="Khusus">Pilih Paket B</a></div><ul><li><strong>Semua fitur Basic, ditambah:</strong></li><li>Desain custom sesuai brand</li><li>Warna dan font sesuai usaha</li><li>Animasi halus</li><li>Galeri foto</li><li>Bagian testimoni pelanggan</li><li>Daftar harga produk atau layanan</li><li>Peta Google Maps</li><li>Form kontak ke WhatsApp</li><li>SEO dasar</li><li>5× revisi</li></ul></article>
+<article class="plan plan-c reveal"><div class="plan-top"><h3><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M2 7l5 4 5-7 5 7 5-4-2 12H4z"/></svg>Paket C · Super Premium</h3><div class="plan-old"><s>Rp5.000.000</s> <span>Hemat Rp1.500.000</span></div><div class="plan-price">Rp3.500.000</div><p>Paling lengkap, dengan admin panel.</p><a class="plan-btn" data-wa data-service="Paket C" data-pkg="Super Premium">Pilih Paket C</a></div><ul><li><strong>Semua fitur Khusus, ditambah:</strong></li><li>Pengerjaan diprioritaskan</li><li>Sampai 10 halaman</li><li>UI premium, bisa custom penuh</li><li>Admin panel: ubah teks, foto, dan harga sendiri</li><li>Login admin dengan kata sandi</li><li>Database</li><li>Form booking / pemesanan</li><li>Katalog produk atau layanan</li><li>Halaman blog / berita</li><li>Sudah termasuk domain + hosting</li><li>Optimasi kecepatan</li><li>SEO On-Page</li><li>Daftar Google Business Profile</li><li>Panduan pakai admin panel</li><li>10× revisi</li></ul></article>
+</div>
   </div>
 </section>
 
 <hr class="divider" />
 
 <!-- ============ BUSINESS PRICING ============ -->
-<section id="business-pricing">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Business Pricing</span>
-      <h2>Harga per kategori bisnis.</h2>
-      <p>Pilih kategori yang sesuai. Semua harga awal, menyesuaikan kompleksitas.</p>
-    </div>
 
-    <div class="biz-grid" data-stagger>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Landing Page</h4><div class="biz-price">Rp100.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Landing Page" data-pkg="Basic">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Portfolio</h4><div class="biz-price">Rp250.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Portfolio" data-pkg="Basic">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Company Profile</h4><div class="biz-price">Rp350.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Company Profile" data-pkg="Professional">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Salon</h4><div class="biz-price">Rp100.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Salon" data-pkg="Basic">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Cafe</h4><div class="biz-price">Rp350.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Cafe" data-pkg="Professional">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Restaurant</h4><div class="biz-price">Rp450.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Restaurant" data-pkg="Business">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Hotel</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Hotel" data-pkg="Business">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Villa</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Villa" data-pkg="Business">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Online Store</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Online Store" data-pkg="Business">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>School Website</h4><div class="biz-price">Rp750.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="School Website" data-pkg="Business">Order</a></div>
-      <div class="biz-card reveal"><div class="biz-info"><h4>Custom Website</h4><div class="biz-price">Rp1.000.000+</div></div><a class="btn btn-primary btn-sm" data-wa data-service="Custom Website" data-pkg="Enterprise">Order</a></div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
 
 <!-- ============ CALCULATOR ============ -->
 <section id="calculator">
@@ -944,24 +727,18 @@ section{padding-block:clamp(56px,7vw,92px)}
     <div class="section-head reveal">
       <span class="eyebrow">Kalkulator Harga</span>
       <h2>Hitung estimasi harga Anda.</h2>
-      <p>Pilih jenis website, paket, dan layanan tambahan — total langsung terlihat. Langsung order via WhatsApp.</p>
+      <p>Pilih paket dan tambahan yang diperlukan — total langsung terlihat. Langsung order via WhatsApp.</p>
     </div>
 
     <div class="calc-layout">
 
       <div class="calc-form">
 
-        <div class="calc-step reveal">
-          <div class="calc-step-head">
-            <span class="calc-step-num">01</span>
-            <h3>Jenis Website</h3>
-          </div>
-          <div class="calc-options-grid" id="calcType" role="radiogroup" aria-label="Jenis website"></div>
-        </div>
+        
 
         <div class="calc-step reveal">
           <div class="calc-step-head">
-            <span class="calc-step-num">02</span>
+            <span class="calc-step-num">01</span>
             <h3>Paket</h3>
           </div>
           <div class="calc-options-grid" id="calcPkg" role="radiogroup" aria-label="Paket"></div>
@@ -969,7 +746,7 @@ section{padding-block:clamp(56px,7vw,92px)}
 
         <div class="calc-step reveal">
           <div class="calc-step-head">
-            <span class="calc-step-num">03</span>
+            <span class="calc-step-num">02</span>
             <h3>Layanan Tambahan <small>(opsional)</small></h3>
           </div>
           <div class="calc-addons" id="calcAddons"></div>
@@ -982,7 +759,7 @@ section{padding-block:clamp(56px,7vw,92px)}
 
         <div class="calc-step reveal">
           <div class="calc-step-head">
-            <span class="calc-step-num">04</span>
+            <span class="calc-step-num">03</span>
             <h3>Maintenance <small>(opsional)</small></h3>
           </div>
           <label class="calc-toggle">
@@ -1003,7 +780,7 @@ section{padding-block:clamp(56px,7vw,92px)}
           <div class="calc-lines" id="calcLines"></div>
           <div class="calc-total">
             <span>Estimasi Total</span>
-            <span class="calc-total-value" id="calcTotal">Rp100.000</span>
+            <span class="calc-total-value" id="calcTotal">Rp250.000</span>
           </div>
           <p class="calc-note">Harga dapat berubah sesuai kompleksitas proyek.</p>
           <a class="btn btn-gold btn-block" id="calcOrder">
@@ -1032,18 +809,7 @@ section{padding-block:clamp(56px,7vw,92px)}
     <div class="maint-layout">
       <div class="maint-prices reveal">
         <div class="maint-row"><span>Landing Page</span><span>Rp25.000 / bln</span></div>
-        <div class="maint-row"><span>Portfolio Website</span><span>Rp30.000 / bln</span></div>
-        <div class="maint-row"><span>Company Profile</span><span>Rp50.000 / bln</span></div>
-        <div class="maint-row"><span>Salon Website</span><span>Rp50.000 / bln</span></div>
-        <div class="maint-row"><span>Cafe Website</span><span>Rp50.000 / bln</span></div>
-        <div class="maint-row"><span>Restaurant Website</span><span>Rp75.000 / bln</span></div>
-        <div class="maint-row"><span>Hotel Website</span><span>Rp100.000 / bln</span></div>
-        <div class="maint-row"><span>Villa Website</span><span>Rp100.000 / bln</span></div>
-        <div class="maint-row"><span>Online Store</span><span>Rp150.000 / bln</span></div>
-        <div class="maint-row"><span>School Website</span><span>Rp150.000 / bln</span></div>
-        <div class="maint-row"><span>Custom Website</span><span>Rp200.000+ / bln</span></div>
-        <div class="maint-row"><span>Web Application</span><span>Rp250.000+ / bln</span></div>
-      </div>
+        </div>
 
       <div class="maint-cols">
         <div class="maint-box reveal">
@@ -1079,31 +845,7 @@ section{padding-block:clamp(56px,7vw,92px)}
 <hr class="divider" />
 
 <!-- ============ ADDITIONAL ============ -->
-<section id="additional">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Additional Services</span>
-      <h2>Layanan tambahan.</h2>
-      <p>Butuh fitur di luar paket? Bisa dipesan terpisah.</p>
-    </div>
 
-    <div class="add-grid" data-stagger>
-      <div class="add-card reveal"><h4>Additional Page</h4><span class="add-price">Rp25.000+</span></div>
-      <div class="add-card reveal"><h4>Admin Dashboard</h4><span class="add-price">Rp250.000+</span></div>
-      <div class="add-card reveal"><h4>Database Integration</h4><span class="add-price">Rp150.000+</span></div>
-      <div class="add-card reveal"><h4>Booking System</h4><span class="add-price">Rp100.000+</span></div>
-      <div class="add-card reveal"><h4>Website Maintenance</h4><span class="add-price">Rp50.000 / bln</span></div>
-      <div class="add-card reveal"><h4>SEO Setup</h4><span class="add-price">Rp100.000+</span></div>
-      <div class="add-card reveal"><h4>On-Page SEO</h4><span class="add-price">Rp150.000+</span></div>
-      <div class="add-card reveal"><h4>Speed Optimization</h4><span class="add-price">Rp100.000+</span></div>
-      <div class="add-card reveal"><h4>Google Business Profile</h4><span class="add-price">Rp100.000+</span></div>
-    </div>
-
-    <p class="add-disclaimer">Semua harga awal — dapat berubah sesuai kompleksitas.</p>
-  </div>
-</section>
-
-<hr class="divider" />
 
 <!-- ============ PROCESS ============ -->
 <section id="process">
@@ -1159,10 +901,9 @@ section{padding-block:clamp(56px,7vw,92px)}
         <div class="legal-block">
           <h4>Revision Policy</h4>
           <ul>
-            <li>Basic: 2× revisi</li>
-            <li>Professional: 4× revisi</li>
-            <li>Business: 6× revisi</li>
-            <li>Enterprise: sesuai kontrak</li>
+            <li>Basic: 1× revisi (template, tanpa custom)</li>
+            <li>Khusus: 5× revisi (bisa custom)</li>
+            <li>Super Premium: 10× revisi</li>
             <li>Revisi mengikuti brief awal.</li>
             <li>Fitur tambahan dikenakan biaya.</li>
             <li>Perubahan konsep total bukan revisi biasa.</li>
@@ -1283,19 +1024,19 @@ section{padding-block:clamp(56px,7vw,92px)}
     <div class="faq-list reveal">
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Berapa harga pembuatan website?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Jasa landing page mulai Rp100.000. Domain, hosting, dan isi konten terpisah. Harga final menyesuaikan kompleksitas, jumlah halaman, dan fitur. Gunakan kalkulator untuk estimasi cepat.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Basic Rp250.000 (template, 1× revisi). Khusus mulai Rp550.000 (bisa custom, 5× revisi). Keduanya landing page. Super Premium Rp3.500.000 (sampai 10 halaman, admin panel, 10× revisi). Domain dan hosting terpisah, kecuali Super Premium.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Apakah domain dan hosting termasuk?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Tidak termasuk kecuali disebutkan di paket. Anda bisa menambahkannya di kalkulator. Disarankan punya akun sendiri agar mudah dikelola.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Super Premium sudah termasuk domain + hosting. Basic dan Khusus belum termasuk. Anda bisa menambahkannya di kalkulator. Disarankan punya akun sendiri agar mudah dikelola.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Berapa lama pengerjaan?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Basic 2–4 hari, Professional 5–10 hari, Business 10–20 hari, Enterprise sesuai kesepakatan. Tergantung kompleksitas dan kelengkapan materi.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Basic sekitar 2–4 hari. Khusus disepakati saat konsultasi. Tergantung kelengkapan materi.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Apakah bisa custom desain?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Ya. Semua desain custom sesuai brand Anda — bukan template siap pakai.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Bisa, di paket Khusus dan Super Premium. Paket Basic memakai template dan tidak bisa custom.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Apakah website responsive?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
@@ -1307,7 +1048,7 @@ section{padding-block:clamp(56px,7vw,92px)}
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Apakah bisa menambah fitur?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Fitur tambahan dikenakan biaya sesuai kompleksitas — cek bagian Additional Services atau centang di kalkulator.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Fitur tambahan dikenakan biaya sesuai kompleksitas — tanyakan lewat WhatsApp.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Bagaimana sistem pembayaran?</span><span class="chev"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8"/></svg></span></button>
@@ -1384,17 +1125,7 @@ section{padding-block:clamp(56px,7vw,92px)}
           <a href="#contact">Contact</a>
         </div>
       </div>
-      <div>
-        <h4>Layanan</h4>
-        <div class="footer-links">
-          <a href="#services">Website Development</a>
-          <a href="#services">SEO Optimization</a>
-          <a href="#services">UI/UX Design</a>
-          <a href="#services">Digital Solutions</a>
-          <a href="#services">Custom Website</a>
-        </div>
       </div>
-    </div>
     <div class="footer-bottom">
       <span>Copyright © 2026 NdraDev. All Rights Reserved.</span>
       <span>Founder: I Komang Edi Mahendra</span>
@@ -1540,23 +1271,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 /* ============ PRICE CALCULATOR ============ */
 const CALC = {
   types: [
-    { id: 'landing',    name: 'Landing Page',      price: 100000,  maint: 25000 },
-    { id: 'portfolio',  name: 'Portfolio',         price: 250000,  maint: 30000 },
-    { id: 'company',    name: 'Company Profile',   price: 350000,  maint: 50000 },
-    { id: 'salon',      name: 'Salon',             price: 100000,  maint: 50000 },
-    { id: 'cafe',       name: 'Cafe',              price: 350000,  maint: 50000 },
-    { id: 'restaurant', name: 'Restaurant',        price: 450000,  maint: 75000 },
-    { id: 'hotel',      name: 'Hotel',             price: 750000,  maint: 100000 },
-    { id: 'villa',      name: 'Villa',             price: 750000,  maint: 100000 },
-    { id: 'store',      name: 'Online Store',      price: 750000,  maint: 150000 },
-    { id: 'school',     name: 'School Website',    price: 750000,  maint: 150000 },
-    { id: 'custom',     name: 'Custom Website',    price: 1000000, maint: 200000 }
+    { id: 'landing', name: 'Landing Page', price: 250000, maint: 25000 }
   ],
   packages: [
-    { id: 'basic',      name: 'Basic',        extra: 0,       desc: '1–3 halaman' },
-    { id: 'pro',        name: 'Professional', extra: 200000,  desc: '4–7 halaman' },
-    { id: 'business',   name: 'Business',     extra: 500000,  desc: '8–12 halaman' },
-    { id: 'enterprise', name: 'Enterprise',   extra: 1200000, desc: 'Custom app' }
+    { id: 'basic',  name: 'Basic',  extra: 0,      desc: 'Template, 1x revisi' },
+    { id: 'khusus', name: 'Khusus', extra: 300000, desc: 'Custom, 5x revisi' },
+    { id: 'super', name: 'Super Premium', extra: 3250000, desc: 'Admin panel, 10x revisi' }
   ],
   addons: [
     { id: 'dom-com', name: 'Domain .com - alamat web (1 tahun, perpanjang Rp321.000)', price: 300000 },
@@ -1581,11 +1301,7 @@ const CALC = {
     { id: 'seo',          name: 'SEO Setup',                  price: 100000 },
     { id: 'onpage',       name: 'On-Page SEO',                price: 150000 },
     { id: 'speed',        name: 'Speed Optimization',         price: 100000 },
-    { id: 'gbp',          name: 'Google Business Profile',    price: 100000 },
-    { id: 'page',         name: 'Additional Page',            price: 25000  },
-    { id: 'admin',        name: 'Admin Dashboard',            price: 250000 },
-    { id: 'db',           name: 'Database Integration',       price: 150000 },
-    { id: 'booking',      name: 'Booking System',             price: 100000 }
+    { id: 'gbp',          name: 'Google Business Profile',    price: 100000 }
   ]
 };
 
@@ -1596,26 +1312,15 @@ function formatRp(n) {
 }
 
 function renderCalcOptions() {
-  const typeEl = document.getElementById('calcType');
   const pkgEl = document.getElementById('calcPkg');
   const addonEl = document.getElementById('calcAddons');
-
-  typeEl.innerHTML = CALC.types.map(t => `
-    <div class="calc-option">
-      <input type="radio" name="calcType" id="type-${t.id}" value="${t.id}" ${calcState.type === t.id ? 'checked' : ''}>
-      <label for="type-${t.id}">
-        <span class="opt-name">${t.name}</span>
-        <span class="opt-price">${formatRp(t.price)}+</span>
-      </label>
-    </div>
-  `).join('');
 
   pkgEl.innerHTML = CALC.packages.map(p => `
     <div class="calc-option">
       <input type="radio" name="calcPkg" id="pkg-${p.id}" value="${p.id}" ${calcState.pkg === p.id ? 'checked' : ''}>
       <label for="pkg-${p.id}">
         <span class="opt-name">${p.name}</span>
-        <span class="opt-price">${p.extra > 0 ? '+ ' + formatRp(p.extra) : 'Termasuk'}</span>
+        <span class="opt-price">${formatRp(CALC.types[0].price + p.extra)}${p.id === 'khusus' ? '+' : ''}</span>
       </label>
     </div>
   `).join('');
@@ -1641,9 +1346,6 @@ function renderCalcOptions() {
       }).join('')}</div>
     </div>`).join('');
 
-  typeEl.querySelectorAll('input').forEach(el => {
-    el.addEventListener('change', e => { calcState.type = e.target.value; updateCalcSummary(); });
-  });
   pkgEl.querySelectorAll('input').forEach(el => {
     el.addEventListener('change', e => { calcState.pkg = e.target.value; updateCalcSummary(); });
   });
@@ -1691,11 +1393,11 @@ function checkDomain() {
     let text;
     try {
       const r = await (await fetch(`https://dns.google/resolve?name=${domain}&type=NS`)).json();
-      text = r.Status === 3 ? `✅ ${domain} kemungkinan tersedia (dipastikan lagi sebelum dibeli).`
-        : r.Status === 0 ? `❌ ${domain} sudah dipakai. Coba nama lain.`
-        : `⚠️ ${domain} belum bisa dipastikan.`;
+      text = r.Status === 3 ? `${domain} kemungkinan tersedia (dipastikan lagi sebelum dibeli).`
+        : r.Status === 0 ? `${domain} sudah dipakai. Coba nama lain.`
+        : `${domain} belum bisa dipastikan.`;
     } catch {
-      text = '⚠️ Gagal mengecek. Periksa internet, nanti kami cekkan lewat WhatsApp.';
+      text = 'Gagal mengecek. Periksa internet, nanti kami cekkan lewat WhatsApp.';
     }
     if (domain === domLast) out.textContent = domResult = text;
   }, 600);
@@ -1704,14 +1406,14 @@ function checkDomain() {
 function updateCalcSummary() {
   const type = CALC.types.find(t => t.id === calcState.type) || CALC.types[0];
   const pkg = CALC.packages.find(p => p.id === calcState.pkg) || CALC.packages[0];
-  const addons = CALC.addons.filter(a => calcState.addons.has(a.id));
+  const addons = CALC.addons.filter(a => calcState.addons.has(a.id))
+    .map(a => pkg.id === 'super' ? { ...a, price: 0 } : a); // sudah termasuk di Super Premium
 
   const maintInfo = document.getElementById('calcMaintInfo');
   if (maintInfo) maintInfo.textContent = `— ${formatRp(type.maint)}/bulan`;
 
   const lines = [];
-  lines.push({ name: type.name, price: type.price });
-  if (pkg.extra > 0) lines.push({ name: `Paket ${pkg.name}`, price: pkg.extra });
+  lines.push({ name: `Paket ${pkg.name}`, price: type.price + pkg.extra });
   addons.forEach(a => lines.push({ name: a.name, price: a.price }));
 
   const upfront = lines.reduce((sum, l) => sum + l.price, 0);
